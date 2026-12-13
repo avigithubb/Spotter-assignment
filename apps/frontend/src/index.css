@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ensure Leaflet map tiles and popups render crisply inside dark logistics UI */
+.leaflet-container {
+  font-family: inherit;
+  background: #0f172a;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.5);
+}
+
+.leaflet-popup-tip {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+}
