@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AlertCircle,
   Cloud,
@@ -34,7 +34,13 @@ function renderWeatherIcon(code: number | null) {
   return <Cloud className="h-7 w-7 text-slate-300" />;
 }
 
-export function LiveWeatherDashboard() {
+interface LiveWeatherDashboardProps {
+  onActiveLocationChange?: (
+    loc: { latitude: number; longitude: number; name?: string } | null,
+  ) => void;
+}
+
+export function LiveWeatherDashboard({ onActiveLocationChange }: LiveWeatherDashboardProps = {}) {
   const {
     locationMode,
     isTracking,
@@ -58,6 +64,19 @@ export function LiveWeatherDashboard() {
   const [coordLat, setCoordLat] = useState('');
   const [coordLon, setCoordLon] = useState('');
   const [coordError, setCoordError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!onActiveLocationChange) return;
+    if (!coordinates) {
+      onActiveLocationChange(null);
+      return;
+    }
+    onActiveLocationChange({
+      latitude: coordinates.latitude,
+      longitude: coordinates.longitude,
+      name: weather?.location.name || coordinates.locationName,
+    });
+  }, [coordinates, weather?.location.name, onActiveLocationChange]);
 
   const handleManualPlaceSelect = (loc: SelectedLocation | null) => {
     setManualInput(loc);

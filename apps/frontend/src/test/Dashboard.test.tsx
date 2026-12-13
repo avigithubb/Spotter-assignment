@@ -27,6 +27,9 @@ vi.mock('react-leaflet', () => ({
   ),
   useMap: () => ({
     fitBounds: vi.fn(),
+    setView: vi.fn(),
+    zoomIn: vi.fn(),
+    zoomOut: vi.fn(),
     getSize: () => ({ x: 800, y: 500 }),
     containerPointToLayerPoint: () => ({ x: 0, y: 0 }),
     getZoom: () => 6,
@@ -36,12 +39,16 @@ vi.mock('react-leaflet', () => ({
     off: vi.fn(),
     removeLayer: vi.fn(),
   }),
+  useMapEvents: () => null,
 }));
 
 vi.mock('leaflet', () => ({
   default: {
     divIcon: vi.fn(() => ({})),
     latLngBounds: vi.fn(() => ({})),
+    DomEvent: {
+      stopPropagation: vi.fn(),
+    },
     Layer: {
       extend: vi.fn(() =>
         function MockLayer() {

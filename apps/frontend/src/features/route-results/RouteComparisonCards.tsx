@@ -6,15 +6,23 @@ interface RouteComparisonCardsProps {
   routes: RouteOption[];
   selectedRouteId: string;
   onSelectRoute: (routeId: string) => void;
+  layout?: 'grid' | 'sidebar';
 }
 
 export function RouteComparisonCards({
   routes,
   selectedRouteId,
   onSelectRoute,
+  layout = 'grid',
 }: RouteComparisonCardsProps) {
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+    <div
+      className={
+        layout === 'sidebar'
+          ? 'grid grid-cols-1 gap-3 md:grid-cols-3 xl:grid-cols-1'
+          : 'grid grid-cols-1 gap-4 lg:grid-cols-3'
+      }
+    >
       {routes.map((route) => {
         const isSelected = route.id === selectedRouteId;
         const paletteColor = ROUTE_PALETTE[(route.route_index - 1) % ROUTE_PALETTE.length];
